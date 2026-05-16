@@ -1,0 +1,46 @@
+quarkus:
+  tls:
+    trust-all: false
+  oidc:
+    auth-server-url: ${OIDC_AUTH_SERVER_URL}
+    client-id: ${OIDC_CLIENT_ID}
+    credentials:
+      secret: ${OIDC_CREDENTIALS_SECRET}
+    token:
+      issuer: ${OIDC_TOKEN_ISSUER}
+  keycloak:
+    admin-client:
+      server-url: ${KEYCLOAK_ADMIN_CLIENT_SERVER_URL}
+      realm: ${KEYCLOAK_ADMIN_CLIENT_REALM}
+      client-id: ${KEYCLOAK_ADMIN_CLIENT_CLIENT_ID}
+      client-secret: ${KEYCLOAK_ADMIN_CLIENT_CLIENT_SECRET}
+  hibernate-orm:
+    schema-management:
+      strategy: none
+    sql-load-script: no-file
+    log:
+      sql: false
+  flyway:
+    migrate-at-start: true
+    clean-at-start: false
+    locations: db/migration
+  datasource:
+    username: ${DATASOURCE_USERNAME}
+    password: ${DATASOURCE_PASSWORD}
+    jdbc:
+      url: ${DATASOURCE_JDBC_URL}
+      max-size: ${DATASOURCE_JDBC_MAX_SIZE}
+  swagger-ui:
+    enable: false
+  log:
+    level: INFO
+    category:
+      "io.quarkus.oidc":
+        level: INFO
+        min-level: INFO
+      "io.quarkus.oidc.runtime":
+        level: INFO
+        min-level: INFO
+      "io.quarkus.security":
+        level: INFO
+        min-level: INFO

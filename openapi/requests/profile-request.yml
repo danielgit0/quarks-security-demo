@@ -1,0 +1,33 @@
+components:
+  schemas:
+    ProfileCreateRequest:
+      title: ProfileCreateRequest
+      type: object
+      properties:
+        firstName:
+          type: string
+        lastName:
+          type: string
+        number:
+          type: string
+    ProfileTypeRequest:
+      title: ProfileTypeRequest
+      type: string
+      enum:
+        - EMPLOYER
+        - EMPLOYEE
+    ProfileUpdateRequest:
+      title: ProfileUpdateRequest
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        firstName:
+          type: string
+        lastName:
+          type: string
+        number:
+          type: string
+        type:
+          $ref: '#/components/schemas/ProfileTypeRequest'

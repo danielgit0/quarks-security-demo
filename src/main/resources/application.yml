@@ -1,0 +1,113 @@
+quarkus:
+  http:
+    port: 8081
+    test-port: 0
+    limits:
+      max-body-size: 2M
+  tls:
+    trust-all: true
+  oidc:
+    client-id: demo-backend
+    credentials:
+      secret: "**********"
+    token:
+      issuer: any
+  keycloak:
+    devservices:
+      shared: false
+      image-name: quay.io/keycloak/keycloak:26.5.4
+      port: 8080
+      start-command: start-dev
+      realm-path: keycloak/demo.json
+      show-logs: true
+      container-env:
+        KC_BOOTSTRAP_ADMIN_USERNAME: admin
+        KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+        KC_LOG_LEVEL: INFO
+        KC_HEALTH_ENABLED: true
+        KC_METRICS_ENABLED: true
+    admin-client:
+      enabled: true
+      server-url: http://localhost:8080
+      realm: demo
+      grant-type: CLIENT_CREDENTIALS
+      client-id: demo-backend
+      client-secret: "**********"
+  hibernate-orm:
+    dev-ui:
+      allow-hql: true
+    schema-management:
+      strategy: none
+    database:
+      generation: validate
+    log:
+      sql: false
+  flyway:
+    migrate-at-start: true
+    clean-at-start: true
+    locations: db/migration,db/dev_test
+    # repair-at-start: true
+  datasource:
+    db-kind: postgresql
+    dev-ui:
+      allow-sql: true
+    devservices:
+      show-logs: true
+      image-name: postgres:18-alpine
+      port: 5432
+      db-name: blue_collar
+      username: blue_collar
+      password: blue_collar
+  smallrye-openapi:
+    enabled: true
+  swagger-ui:
+    always-include: true
+    oauth-realm: demo
+    oauth-client-id: demo-test
+    oauth-client-secret: "**********"
+    oauth-scope-separator: ","
+    oauth-scopes: company_read,company_write,profile_write,profile_read
+#    oauth-use-pkce-with-authorization-code-grant: true
+#    oauth2-redirect-url: http://localhost:8081/q/swagger-ui
+  native:
+    container-build: true
+    container-runtime: podman
+    builder-image: quay.io/quarkus/ubi9-quarkus-mandrel-builder-image:jdk-25
+    native-image-xmx: 10g
+  podman:
+    platform: linux/amd64,linux/arm64/v8
+  container-image:
+    #build: true
+    #push: true
+    builder: podman
+    registry: my.registry.com
+    group: demo
+    name: demo-backend
+    # tag: test # taken automatically from the version in build.gradle.kts
+  kubernetes:
+    idempotent: true
+    replicas: 2
+    namespace: demo
+    ingress:
+      expose: true
+      host: backend.demo.com
+      tls:
+        tls-secret-demo:
+          enabled: true
+    env:
+      secrets: db-secret,kc-secret
+      configmaps: db-config,kc-config
+#      vars:
+#        DATASOURCE_JDBC_MAX_SIZE: 10
+  log:
+    level: INFO
+    category:
+      "io.quarkus.oidc":
+        level: INFO
+        min-level: INFO
+      "io.quarkus.oidc.runtime":
+        level: INFO
+        min-level: INFO
+      "io.quarkus.security":
+        level: INFO
+        min-level: INFO

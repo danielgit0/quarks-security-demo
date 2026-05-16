@@ -1,0 +1,49 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="backend [quarkusRun]" type="GradleRunConfiguration" factoryName="Gradle">
+    <ExternalSystemSettings>
+      <option name="env">
+        <map>
+          <entry key="DATASOURCE_JDBC_MAX_SIZE" value="10" />
+          <entry key="DATASOURCE_JDBC_URL" value="jdbc:postgresql://localhost:5432/demo" />
+          <entry key="DATASOURCE_PASSWORD" value="demo" />
+          <entry key="DATASOURCE_USERNAME" value="demo" />
+          <entry key="KEYCLOAK_ADMIN_CLIENT_CLIENT_ID" value="demo-backend" />
+          <entry key="KEYCLOAK_ADMIN_CLIENT_CLIENT_SECRET" value="**********" />
+          <entry key="KEYCLOAK_ADMIN_CLIENT_REALM" value="demo" />
+          <entry key="KEYCLOAK_ADMIN_CLIENT_SERVER_URL" value="http://localhost:8080" />
+          <entry key="OIDC_AUTH_SERVER_URL" value="http://localhost:8080/realms/demo" />
+          <entry key="OIDC_CLIENT_ID" value="demo-backend" />
+          <entry key="OIDC_CREDENTIALS_SECRET" value="**********" />
+          <entry key="OIDC_TOKEN_ISSUER" value="any" />
+        </map>
+      </option>
+      <option name="executionName" />
+      <option name="externalProjectPath" value="$PROJECT_DIR$" />
+      <option name="externalSystemIdString" value="GRADLE" />
+      <option name="scriptParameters" value="" />
+      <option name="taskDescriptions">
+        <list />
+      </option>
+      <option name="taskNames">
+        <list>
+          <option value="quarkusRun" />
+        </list>
+      </option>
+      <option name="vmOptions" value="" />
+    </ExternalSystemSettings>
+    <ExternalSystemDebugServerProcess>true</ExternalSystemDebugServerProcess>
+    <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+    <ExternalSystemDebugDisabled>false</ExternalSystemDebugDisabled>
+    <EXTENSION ID="com.intellij.execution.ExternalSystemRunConfigurationJavaExtension">
+      <extension name="com.egoshard.intellij.k8s-runtime-config-plugin">
+        <option name="ENABLED" value="false" />
+        <entries />
+      </extension>
+    </EXTENSION>
+    <DebugAllEnabled>false</DebugAllEnabled>
+    <RunAsTest>false</RunAsTest>
+    <GradleProfilingDisabled>false</GradleProfilingDisabled>
+    <GradleCoverageDisabled>false</GradleCoverageDisabled>
+    <method v="2" />
+  </configuration>
+</component>
