@@ -131,7 +131,7 @@ val openApiBundled = "${layout.buildDirectory.asFile.get()}/openapi-bundled/open
 tasks.pnpmInstall {
     inputs.file("${projectDir}/package.json")
 }
-tasks.register<com.github.gradle.node.npm.task.NpmTask>("redoclyLint") {
+tasks.register<com.github.gradle.node.pnpm.task.PnpmTask>("redoclyLint") {
     group = "openapi tools"
     description = "Lint OpenAPI spec with Redocly"
 
@@ -148,7 +148,7 @@ tasks.register<com.github.gradle.node.npm.task.NpmTask>("redoclyLint") {
 
     inputs.file(openApiInput)
 }
-tasks.register<com.github.gradle.node.npm.task.NpmTask>("redoclyBundle") {
+tasks.register<com.github.gradle.node.pnpm.task.PnpmTask>("redoclyBundle") {
     group = "openapi tools"
     description = "Bundle OpenAPI spec with Redocly"
 
